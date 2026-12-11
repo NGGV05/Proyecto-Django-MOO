@@ -1,18 +1,7 @@
-from django import forms
+from django.forms import ModelForm
 from .models import Task
 
-
-class TaskForm(forms.ModelForm):
+class TaskForm(ModelForm):
     class Meta:
         model = Task
         fields = ['title', 'description', 'important']
-        labels = {
-            'title': 'Título',
-            'description': 'Descripción',
-            'important': 'Importante',
-        }
-        widgets = {
-            'title': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Escribe un título'}),
-            'description': forms.Textarea(attrs={'class': 'form-control', 'placeholder': 'Escribe una descripción'}),
-            'important': forms.CheckboxInput(attrs={'class': 'form-check-input m-auto'})
-        }
