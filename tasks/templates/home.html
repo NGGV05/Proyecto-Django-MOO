@@ -1,28 +1,7 @@
-{% extends 'base.html' %}
-{% block content %}
-<main class="container py-5">
-    <section class="card card-body shadow-sm p-4 p-md-5">
-        <h1 class="display-4 text-center mb-3">Gestor de Tareas</h1>
-        <p class="text-center text-secondary mb-4">
-            Esta aplicación web permite registrar usuarios, iniciar sesión y administrar tareas pendientes y completadas mediante un CRUD completo (crear, listar, editar, completar y eliminar). Desarrollado como proyecto de la materia de Modelado Orientado a Objetos.
-        </p>
-        <div class="text-center d-flex justify-content-center gap-2">
-            {% if user.is_authenticated %}
-            <a class="btn btn-success" href="{% url 'tasks' %}">
-                Ver Tareas
-            </a>
-            <a class="btn btn-outline-success" href="{% url 'create_task' %}">
-                Crear Tarea
-            </a>
-            {% else %}
-            <a class="btn btn-success" href="/signin/">
-                Iniciar Sesión
-            </a>
-            <a class="btn btn-outline-success" href="/signup/">
-                Registrarse
-            </a>
-            {% endif %}
-        </div>
-    </section>
-</main>
+{% extends 'base.html' %} {% block content %}
+
+<div class="container">
+  <h1>Home</h1>
+</div>
+
 {% endblock %}

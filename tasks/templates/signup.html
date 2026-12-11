@@ -1,34 +1,13 @@
-{% extends 'base.html' %}
-{% block content %}
-<main class="container">
-    <div class="row">
-        <div class="col-md-4 offset-md-4 mt-5">
-            <form action="/signup/" method="POST" class="card card-body shadow-sm">
-                <h1 class="h3 text-center mb-3">Registrarse</h1>
-                {% if error %}
-                <p class="text-danger text-center mb-2">{{error}}</p>
-                {% endif %}
-                {% csrf_token %}
-                <div class="mb-3">
-                    <label for="username" class="form-label">Usuario: </label>
-                    <input type="text" name="username" id="username" class="form-control" placeholder="Escribe tu usuario">
-                </div>
+{% extends 'base.html' %} {% block content %}
 
-                <div class="mb-3">
-                    <label for="password1" class="form-label">Contraseña: </label>
-                    <input type="password" name="password1" id="password1" class="form-control" placeholder="Escribe tu contraseña">
-                </div>
+<div class="container">
+  <h1>Signup</h1>
 
-                <div class="mb-3">
-                    <label for="password2" class="form-label">Confirmar contraseña: </label>
-                    <input type="password" name="password2" id="password2" class="form-control" placeholder="Confirma tu contraseña">
-                </div>
+  {{error}}
 
-                <button class="btn btn-success w-100">
-                    Registrarse
-                </button>
-            </form>
-        </div>
-    </div>
-</main>
+  <form action="/signup/" method="POST">
+    {% csrf_token %} {{form.as_p}}
+    <button class="btn btn-primary">Signup</button>
+  </form>
+</div>
 {% endblock %}
